@@ -12,22 +12,25 @@ function App() {
 
   const checkConnection = async () => {
     try {
-      console.log('Checking backend connection...');
-      const response = await fetch('http://localhost:8000/api/health');
+      console.log('Checking backend connection via proxy...');
+      console.log('Current window location:', window.location.href);
+      
+      const response = await fetch('/api/health');
       if (response.ok) {
         const data = await response.json();
         setStatus('Backend connected: ' + data.status);
         console.log('Backend connected:', data);
         
         // 获取文档
-        const docsResponse = await fetch('http://localhost:8000/api/documents/');
+        const docsResponse = await fetch('/api/documents/');
         if (docsResponse.ok) {
           const docs = await docsResponse.json();
           setDocuments(docs);
           console.log('Documents loaded:', docs.length);
         }
       } else {
-        setStatus('Backend connection failed');
+        setStatus('Backend connection failed: ' + response.status);
+        console.log('Response status:', response.status);
       }
     } catch (error: any) {
       console.error('Connection error:', error);
@@ -37,7 +40,7 @@ function App() {
 
   const createTestDocument = async () => {
     try {
-      const response = await fetch('http://localhost:8000/api/documents/', {
+      const response = await fetch('/api/documents/', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({

@@ -3,6 +3,7 @@
 """
 
 from pydantic_settings import BaseSettings
+from pydantic import Field
 from typing import Optional, List
 import os
 
@@ -19,7 +20,7 @@ class Settings(BaseSettings):
     cors_origins: List[str] = ["http://localhost:3000", "http://127.0.0.1:3000"]
     
     # 数据库配置
-    database_url: str = "postgresql+asyncpg://postgres:password@localhost/ai_doc_editor"
+    database_url: str = Field(default="postgresql+asyncpg://postgres:password@localhost/ai_doc_editor", env="DATABASE_URL")
     database_echo: bool = False  # 是否输出 SQL 日志
     database_pool_size: int = 10
     database_max_overflow: int = 20

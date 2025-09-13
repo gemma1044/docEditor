@@ -17,10 +17,32 @@ app = FastAPI(
     version="1.0.0"
 )
 
-# 配置 CORS
+# 配置 CORS - 使用更灵活的配置适应 Replit 环境
+import os
+import re
+
+# 动态获取允许的源
+allowed_origins = [
+    "http://localhost:5000", 
+    "http://127.0.0.1:5000", 
+    "http://localhost:5173", 
+    "http://localhost:5174", 
+    "http://127.0.0.1:5173", 
+    "http://127.0.0.1:5174"
+]
+
+# 添加 Replit 域名
+replit_domain = os.getenv("REPLIT_DEV_DOMAIN")
+if replit_domain:
+    allowed_origins.extend([
+        f"https://{replit_domain}",
+        f"http://{replit_domain}"
+    ])
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173", "http://localhost:5174", "http://127.0.0.1:5173", "http://127.0.0.1:5174"],
+    allow_origin_regex=r"^https://.*\.pike\.replit\.dev$",
+    allow_origins=allowed_origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
