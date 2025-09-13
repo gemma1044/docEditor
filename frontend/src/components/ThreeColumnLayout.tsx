@@ -12,7 +12,7 @@ import {
   Settings
 } from 'lucide-react';
 import TiptapEditor, { TiptapEditorRef } from './TiptapEditor';
-import { Document, CreateDocumentRequest } from '../types';
+import { Document, CreateDocumentRequest } from '../types/index';
 import { documentApi, aiApi } from '../services/api';
 
 // 文档库侧边栏组件
