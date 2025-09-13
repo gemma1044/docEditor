@@ -1,0 +1,45 @@
+# AI 文档编辑器 - 后端依赖
+
+# 核心框架
+fastapi==0.104.1
+uvicorn[standard]==0.24.0
+
+# LangGraph 和 AI 相关
+langgraph==0.6.6
+langchain-core>=0.1
+langchain-openai==0.0.8
+langchain-anthropic==0.0.6
+
+# 数据处理
+pydantic==2.5.0
+pydantic-settings==2.1.0
+
+# 数据库
+asyncpg==0.29.0  # PostgreSQL 异步驱动
+sqlalchemy[asyncio]==2.0.23  # SQLAlchemy ORM
+alembic==1.13.1  # 数据库迁移工具
+
+# 文档解析
+python-markdown==3.5.1
+beautifulsoup4==4.12.2
+python-multipart==0.0.6
+
+# 工具库
+python-dotenv==1.0.0
+httpx==0.25.2
+aiofiles==23.2.1
+
+# 开发工具
+pytest==7.4.3
+pytest-asyncio==0.21.1
+pytest-mock==3.12.0
+black==23.11.0
+isort==5.12.0
+
+# 监控和日志
+structlog==23.2.0
+rich==13.7.0
+
+# 安全
+python-jose[cryptography]==3.3.0
+passlib[bcrypt]==1.7.4
