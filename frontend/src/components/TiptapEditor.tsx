@@ -1,7 +1,19 @@
 import React, { useEffect, useImperativeHandle, forwardRef } from 'react';
 import { useEditor, EditorContent } from '@tiptap/react';
 import StarterKit from '@tiptap/starter-kit';
-import { Document as DocumentType } from '../types/index';
+// 内联类型定义
+interface DocumentType {
+  id: string;
+  title: string;
+  content: string;
+  type: 'markdown' | 'plain_text' | 'html';
+  tree: Record<string, any>;
+  created_at: string;
+  updated_at: string;
+  author?: string;
+  word_count: number;
+  node_count: number;
+}
 
 interface TiptapEditorProps {
   document: DocumentType | null;

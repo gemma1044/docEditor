@@ -12,8 +12,67 @@ import {
   Settings
 } from 'lucide-react';
 import TiptapEditor, { TiptapEditorRef } from './TiptapEditor';
-import { Document, CreateDocumentRequest } from '../types/index';
-import { documentApi, aiApi } from '../services/api';
+// 临时内联类型定义，避免模块导入问题
+interface Document {
+  id: string;
+  title: string;
+  content: string;
+  type: 'markdown' | 'plain_text' | 'html';
+  tree: Record<string, any>;
+  created_at: string;
+  updated_at: string;
+  author?: string;
+  word_count: number;
+  node_count: number;
+}
+
+interface CreateDocumentRequest {
+  title: string;
+  content: string;
+  type?: 'markdown' | 'plain_text' | 'html';
+  author?: string;
+}
+
+// 临时简化API函数
+const documentApi = {
+  async getDocuments(): Promise<Document[]> {
+    const response = await fetch('/api/documents/');
+    if (!response.ok) throw new Error('Failed to fetch documents');
+    return response.json();
+  },
+
+  async createDocument(data: CreateDocumentRequest): Promise<Document> {
+    const response = await fetch('/api/documents/', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
+    });
+    if (!response.ok) throw new Error('Failed to create document');
+    return response.json();
+  },
+
+  async updateDocument(id: string, data: Partial<CreateDocumentRequest>): Promise<Document> {
+    const response = await fetch(`/api/documents/${id}`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
+    });
+    if (!response.ok) throw new Error('Failed to update document');
+    return response.json();
+  }
+};
+
+const aiApi = {
+  async performOperation(documentId: string, request: any): Promise<any> {
+    const response = await fetch(`/api/ai/${documentId}/operate`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(request)
+    });
+    if (!response.ok) throw new Error('AI operation failed');
+    return response.json();
+  }
+};
 
 // 文档库侧边栏组件
 const DocumentSidebar: React.FC<{
